@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#09090b] text-zinc-300 antialiased selection:bg-zinc-800 selection:text-white;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Monospace settings */
+  code, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Panels and layout elements */
+  .panel {
+    @apply bg-[#0e0e11] border border-zinc-800/80 rounded-md shadow-sm;
+  }
+
+  .panel-header {
+    @apply border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between bg-[#0e0e11];
+  }
+
+  .section-label {
+    @apply text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-medium;
+  }
+
+  /* High Density Inputs */
+  .input {
+    @apply w-full bg-[#09090b] border border-zinc-800 rounded px-2.5 py-1.5 text-xs
+           text-zinc-200 placeholder:text-zinc-600
+           focus:outline-none focus:border-zinc-600 focus:ring-0
+           transition-colors duration-150;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium
+           bg-zinc-100 hover:bg-zinc-200 text-zinc-900
+           disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium
+           bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800
+           disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150;
+  }
+
+  .btn-danger {
+    @apply flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium
+           bg-red-950/20 hover:bg-red-950/40 text-red-400 border border-red-900/30
+           disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors duration-150;
+  }
+
+  /* Navigation Tabs */
+  .nav-tab {
+    @apply flex items-center gap-1.5 px-3 py-2 text-xs transition-colors duration-150 border-b-2 -mb-px
+           border-transparent text-zinc-500 hover:text-zinc-300;
+  }
+
+  .nav-tab-active {
+    @apply border-zinc-200 text-zinc-100 font-medium;
+  }
+
+  /* Badges & Status */
+  .status-badge {
+    @apply flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-mono font-medium border;
+  }
+
+  .status-live {
+    @apply bg-emerald-950/20 text-emerald-400 border-emerald-900/30;
+  }
+
+  .status-dead {
+    @apply bg-red-950/20 text-red-400 border-red-900/30;
+  }
+
+  /* Monospace logs */
+  .log-row {
+    @apply text-[11px] font-mono flex items-center gap-3 py-1 px-2 border-b border-zinc-900/50 hover:bg-zinc-900/20;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Custom chart typography overrides */
+.recharts-text {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+}
+
+.recharts-tooltip-cursor {
+  stroke: #27272a !important;
+  stroke-dasharray: 2 2;
+}
